@@ -65,7 +65,7 @@ function drawGalaxy(){var canvas=document.getElementById('galaxy-canvas');if(!ca
   
   // Followers - Cambiar mensajes
   const messages = [
-    'Felicita, esta flor es para ti',
+    'Esta flor es para ti',
     'Gracias por los buenos momentos',
     'Fuiste importante en mi vida',
     'Te deseo lo mejor siempre',
@@ -91,8 +91,12 @@ function drawGalaxy(){var canvas=document.getElementById('galaxy-canvas');if(!ca
     if (introText) introText.style.display = 'none';
     container.style.display = 'none';
     wrapper.style.display = '';
-    // Crear mariposas
+    // Crear mariposas 2D
     createButterflies();
+    // Inicializar mariposas 3D
+    import('./butterflies-3d.js').then(module => {
+      module.initButterflies3D();
+    });
     // Reproducir música
     var music = document.getElementById('bg-music');
     if (music) {

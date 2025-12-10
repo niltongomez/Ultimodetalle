@@ -1,3 +1,31 @@
+/* Mariposas 3D de fondo */
+#butterflies-3d-app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* No bloquea los clics */
+  display: none; /* Oculto por defecto */
+}
+
+#butterflies-3d-app canvas {
+  display: block;
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* No bloquea los clics */
+}
+
+#main-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto; /* Permite interacción con el contenido */
+}
+
 .flower-message {
   position: absolute;
   top: 50%;
@@ -21,9 +49,23 @@ HTML, BODY {
 }
 
 BODY {
-  background: #0a0a0a;
-  background-image: linear-gradient(#0f0f0f 1px, transparent 1px), linear-gradient(to right, #0f0f0f 1px, transparent 1px);
-  background-size: 3.3333333333vmin 3.3333333333vmin;
+  background: radial-gradient(ellipse at top, #1a0a1f 0%, #0a0514 40%, #000000 100%);
+  position: relative;
+}
+
+BODY::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255, 20, 147, 0.15) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .range {
@@ -32,18 +74,14 @@ BODY {
 }
 
 .wrapper {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: auto;
+  position: fixed;
+  top: 50%;
+  left: 50%;
   width: 10vmin;
   height: 10vmin;
   font-size: 10vmin;
-  transform: rotateX(-45deg);
+  transform: translate(-50%, -50%) rotateX(-45deg);
   transform-style: preserve-3d;
-  animation: move-left 1.5s cubic-bezier(.7,0,.3,1) 1 forwards;
 }
 @keyframes move-left {
   0% {
@@ -68,9 +106,9 @@ BODY {
     width: 25vmin !important;
     height: 25vmin !important;
     font-size: 15vmin !important;
-    animation: move-up 1.2s cubic-bezier(.7,0,.3,1) 1 forwards !important;
-    left: 43% !important;
-    transform: translateX(-50%) rotateX(-45deg) !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotateX(-45deg) !important;
   }
   .flower-message {
     position: fixed !important;
@@ -302,7 +340,7 @@ BODY {
 
 
 
-/* From Uiverse.io by Spacious74 */
+/* Botón con neón animado */
 .container .button {
   font-size: 1.4em;
   padding: 0.6em 0.8em;
@@ -312,6 +350,8 @@ BODY {
   color: #fff;
   cursor: pointer;
   box-shadow: 2px 2px 3px #000000b4;
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 1025px) {
@@ -320,27 +360,67 @@ BODY {
     padding: 1em 1.5em;
   }
 }
+
 .container {
   position: relative;
-  padding: 3px;
-  background: linear-gradient(90deg, #03a9f4, #f441a5);
+  padding: 4px;
+  background: #000;
   border-radius: 0.9em;
-  transition: all 0.4s ease;
+  overflow: hidden;
 }
+
 .container::before {
   content: "";
   position: absolute;
-  inset: 0;
-  margin: auto;
+  inset: -3px;
   border-radius: 0.9em;
-  z-index: -10;
-  filter: blur(0);
-  transition: filter 0.4s ease;
+  background: conic-gradient(
+    from 0deg,
+    #ff0080,
+    #ff8c00,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0080ff,
+    #8000ff,
+    #ff0080
+  );
+  z-index: -1;
+  animation: rotate-border 3s linear infinite;
 }
-.container:hover::before {
-  background: linear-gradient(90deg, #03a9f4, #f441a5);
-  filter: blur(1.2em);
+
+.container::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 0.9em;
+  background: conic-gradient(
+    from 0deg,
+    #ff0080,
+    #ff8c00,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0080ff,
+    #8000ff,
+    #ff0080
+  );
+  z-index: -1;
+  filter: blur(15px);
+  opacity: 0.8;
+  animation: rotate-border 3s linear infinite;
 }
-.container:active::before {
-  filter: blur(0.2em);
+
+@keyframes rotate-border {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.container:hover::after {
+  filter: blur(20px);
+  opacity: 1;
 }
